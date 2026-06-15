@@ -9,6 +9,7 @@ import TermsAndConditions from './components/TermsAndConditions/TermsAndConditio
 import Notes from './components/Notes/Notes';
 import LenisProvider from './components/LenisProvider';
 import AppLayout from "./components/Layout/AppLayout";
+import Web3Provider from "./context/Web3Provider";
 
 const AppRoutes = () => {
   const location = useLocation();
@@ -32,10 +33,12 @@ const AppRoutes = () => {
 
 const App = () => {
   return (
-    <Router>
-      <LenisProvider />
-      <AppRoutes />
-    </Router>
+    <Web3Provider>
+      <Router>
+        <LenisProvider />
+        <AppRoutes />
+      </Router>
+    </Web3Provider>
   );
 };
 

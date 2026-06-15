@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, Moon, Sun, X } from "lucide-react";
+import { ConnectButton } from "@rainbow-me/rainbowkit";
 
 const navItems = [
   { to: "/aboutus", label: "About Us" },
@@ -79,6 +80,12 @@ const Navbar = () => {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ConnectButton
+            accountStatus="avatar"
+            chainStatus="icon"
+            showBalance={false}
+          />
+
           <button
             type="button"
             onClick={() => setIsDark((prev) => !prev)}
